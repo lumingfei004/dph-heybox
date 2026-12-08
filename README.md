@@ -78,14 +78,24 @@ node tools/heybox.mjs game              # 我的游戏库
 node tools/heybox.mjs game --q 艾尔登   # 搜游戏
 node tools/heybox.mjs topic 游戏        # 话题搜索
 node tools/heybox.mjs search 关键词     # 搜帖子
-node tools/heybox.mjs notify            # 谁找过你
+node tools/heybox.mjs notify            # 近期回复、点赞/获赞提醒与 @
+node tools/heybox.mjs notify --type 1   # 回复
+node tools/heybox.mjs notify --type 2   # 点赞/获赞提醒
+node tools/heybox.mjs notify --type 3   # 从回复分类首屏筛出关注提醒
+node tools/heybox.mjs notify --type 4   # @ 提醒
+node tools/heybox.mjs notify --json     # 合并结果：result.messages
 node tools/heybox.mjs like <link_id>    # 点赞预演
 node tools/heybox.mjs like <link_id> --go
 node tools/heybox.mjs comment-post <link_id> --text "…" --go   # 发评论
 node tools/heybox.mjs post --title "…" --text "…" --go         # 发文字帖
 node tools/test-http.mjs                # 离线自测请求构造
+node tools/test-notify.mjs              # 离线自测通知
 node tools/test-client.mjs              # 离线自测设置页模块
 ```
+
+通知需要有效登录。默认合并回复、点赞和 @ 分类的第一页。
+`--type 3` 只从回复分类第一页筛选关注，不保证覆盖所有关注提醒。默认与关注筛选的 JSON 列表位于 `result.messages`；其余分类直接输出接口响应。
+未读信息在服务端提供对应字段时显示。本命令不主动调用标为已读的接口。
 
 所有读命令都支持 `--json`，方便 agent 解析。
 
