@@ -17,7 +17,7 @@ const map = {
   game: ['commands/game.mjs', '游戏库：列表 / 搜索 / 详情 [--q 关键词] [--json]'],
   topic: ['commands/topic.mjs', '话题搜索：<关键词> [--offset N] [--limit N] [--json]'],
   search: ['commands/search.mjs', '搜索帖子：<关键词> [--json]'],
-  notify: ['commands/notify.mjs', '谁找过你（通知） [--type 0|1|2|3] [--json]'],
+  notify: ['commands/notify.mjs', '谁找过你（通知） [--type 0|1|2|3|4] [--json]'],
   night: ['commands/night.mjs', '自主逛一圈（生物钟调用）：拉信息流 → 挑帖 → 点赞 → 写日记'],
   // —— 写（会真的发出去；必须 --go，默认只预演） ——
   login: ['commands/login.mjs', '写入登录 cookie：login "pkey=…; heybox_id=…" 或直接 login 后粘贴'],
